@@ -6,18 +6,19 @@ Yönetici, antrenör ve üye olmak üzere üç rol vardır; her rol yalnızca ke
 ## Çalışan özellikler
 
 - **CRUD:** Üye, antrenör, grup dersi, cihaz ve ürünlerde ekleme, listeleme, güncelleme ve silme.
-- **Kalıcı veri:** MySQL (`spor_salonu`). Sorgular prepared statement ile çalışır.
+- **Kalıcı veri:** MySQL (`spor_salonu`). Kullanıcıdan veri alan sorgular prepared statement ile çalışır.
 - **Giriş:** Parolalar `password_hash` ile saklanır, `password_verify` ile doğrulanır. Oturum PHP session ile tutulur. Her korunan sayfa ve veri değiştiren işlem sunucuda `rolKontrol()` ile denetlenir.
 - **Doğrulama ve mesajlar:** PHP tarafında alan kontrolleri (ör. fiyat negatif olamaz, TC 11 rakam ve benzersiz olmalı). Başarı, hata, "Henüz kayıt eklenmedi" ve "Uygun kayıt bulunamadı" mesajları.
 - **Üyelik ve ödeme:** Üye kayıtta plan seçer (Aylık / 3 Aylık / Yıllık), yalnızca kendi planını öder; dönem bitmeden ikinci ödeme ve ödeme yapılmadan salon girişi yapılamaz.
 
 ## Kurulum (XAMPP)
 
-1. XAMPP Control Panel'den **Apache** ve **MySQL**'i başlatın.
-2. `SPOR_SALONU_SISTEM_PROJE` klasörünü `C:\xampp\htdocs\gymtrack` olarak kopyalayın.
-3. phpMyAdmin → **İçe Aktar** ile `database/schema.sql` dosyasını içe aktarın (veritabanını, tabloları ve demo hesapları oluşturur). İsteğe bağlı: soldan `spor_salonu` veritabanını seçip `database/demo_veri.sql` dosyasını da içe aktarın (grafikler için örnek veri).
-4. `.env.example` dosyasını aynı klasöre `.env` adıyla kopyalayıp MySQL bilgilerinizi yazın (XAMPP: `DB_USER=root`, `DB_PASS` boş). `.env` `.gitignore` içindedir, depoya eklenmez.
-5. Tarayıcıda açın: **http://localhost/gymtrack/** (Apache 8080 portundaysa `http://localhost:8080/gymtrack/`).
+1. Depoyu indirin: `git clone https://github.com/Ardatezcan12/gymtrack-SporSalonu.git` (ya da GitHub'da **Code → Download ZIP**). İndirilen klasörün içindeki `SPOR_SALONU_SISTEM_PROJE` klasörü sonraki adımlarda kullanılır.
+2. XAMPP Control Panel'den **Apache** ve **MySQL**'i başlatın.
+3. `SPOR_SALONU_SISTEM_PROJE` klasörünü `C:\xampp\htdocs\gymtrack` olarak kopyalayın. Klasör adı tam olarak `gymtrack` olmalıdır.
+4. phpMyAdmin → **İçe Aktar** ile `database/schema.sql` dosyasını içe aktarın (veritabanını, tabloları ve demo hesapları oluşturur). İsteğe bağlı: soldan `spor_salonu` veritabanını seçip `database/demo_veri.sql` dosyasını da içe aktarın (grafikler için örnek veri).
+5. `.env.example` dosyasını aynı klasöre `.env` adıyla kopyalayıp MySQL bilgilerinizi yazın (XAMPP: `DB_USER=root`, `DB_PASS` boş). `.env` `.gitignore` içindedir, depoya eklenmez.
+6. Tarayıcıda açın: **http://localhost/gymtrack/** (Apache 8080 portundaysa `http://localhost:8080/gymtrack/`).
 
 ## Demo hesaplar
 
