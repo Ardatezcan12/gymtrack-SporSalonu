@@ -1,0 +1,5 @@
+# Nokta ile başlayan gizli dosyalar (.env, .env.example, .gitignore...)
+# tarayıcıdan açılamaz; yalnızca PHP tarafından okunur.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

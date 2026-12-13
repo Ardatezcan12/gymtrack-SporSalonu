@@ -1,0 +1,3 @@
+# Bu klasördeki dosyalar yalnızca PHP tarafından include edilir;
+# tarayıcıdan doğrudan açılmaları engellenir.
+Require all denied
